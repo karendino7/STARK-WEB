@@ -833,6 +833,846 @@ color:#10213b !important;
     margin-top: 12px;
 }
 
+/* =========================================
+   STARK WEB - ULTIMATE ANIMATION SYSTEM
+========================================= */
+
+/* متغیرهای انیمیشن */
+:root {
+    --glow-blue: #39a9ff;
+    --neon-blue: #1677e8;
+    --animation-speed: .7s;
+}
+
+/* نوار پیشرفت اسکرول */
+#stark-scroll-progress {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, #39a9ff, #ffffff, #1677e8);
+    z-index: 99999;
+    box-shadow: 0 0 12px #39a9ff;
+    transition: width .08s linear;
+}
+
+/* نور متحرک پس زمینه */
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-size: 200% 200%;
+    animation: heroGradient 12s ease infinite;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hero::before {
+    width: 380px;
+    height: 380px;
+    top: -150px;
+    right: -100px;
+    background: #39a9ff22;
+    filter: blur(65px);
+    animation: floatingLight 8s ease-in-out infinite alternate;
+}
+
+.hero::after {
+    width: 300px;
+    height: 300px;
+    bottom: -130px;
+    left: 10%;
+    background: #1677e855;
+    filter: blur(80px);
+    animation: floatingLight 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes heroGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes floatingLight {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(55px, 35px) scale(1.3); }
+}
+
+/* ورود سینمایی هدر */
+header {
+    animation: headerEnter .9s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes headerEnter {
+    from { opacity: 0; transform: translateY(-35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* لوگو */
+.logo {
+    transition: .3s;
+}
+
+.logo:hover {
+    transform: scale(1.07);
+    text-shadow: 0 0 15px #1677e855;
+}
+
+.logo span {
+    display: inline-block;
+    animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+    0%, 100% { text-shadow: 0 0 0 transparent; }
+    50% { text-shadow: 0 0 15px #1677e8aa; }
+}
+
+/* ورود محتوای هیرو */
+.hero-badge {
+    animation: badgeEnter 1s .2s both;
+}
+
+.hero h1 {
+    animation: heroTextEnter 1s .35s both;
+}
+
+.hero-description {
+    animation: heroTextEnter 1s .55s both;
+}
+
+.hero-actions {
+    animation: heroTextEnter 1s .75s both;
+}
+
+.hero-stats {
+    animation: heroTextEnter 1s .95s both;
+}
+
+@keyframes badgeEnter {
+    from { opacity: 0; transform: scale(.7) translateY(-20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes heroTextEnter {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* کارت نمایشی شناور */
+.hero-visual {
+    animation: visualEnter 1.2s .3s both;
+}
+
+.visual-card {
+    animation: cardFloat 5s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+@keyframes visualEnter {
+    from { opacity: 0; transform: translateX(-55px) scale(.9); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0) rotateX(0deg); }
+    50% { transform: translateY(-13px) rotateX(2deg); }
+}
+
+/* خطوط نمایشی در کارت */
+.visual-lines div {
+    animation: lineShimmer 2.5s ease-in-out infinite;
+    background: linear-gradient(90deg, #e8eef6, #c9e2ff, #e8eef6);
+    background-size: 200% 100%;
+}
+
+.visual-lines div:nth-child(2) { animation-delay: .3s; }
+.visual-lines div:nth-child(3) { animation-delay: .6s; }
+
+@keyframes lineShimmer {
+    0%, 100% { background-position: 100% 0; }
+    50% { background-position: 0 0; }
+}
+
+/* اعداد آماری */
+.hero-stat strong {
+    display: inline-block;
+    transition: .3s;
+}
+
+.hero-stat:hover strong {
+    color: #72bdff;
+    transform: translateY(-5px) scale(1.1);
+}
+
+/* افکت کارت‌های خدمات */
+.service-card,
+.how-card,
+.feature-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition:
+        transform .35s cubic-bezier(.2,.8,.2,1),
+        box-shadow .35s,
+        border-color .35s;
+}
+
+.service-card:hover,
+.how-card:hover,
+.feature-card:hover {
+    box-shadow: 0 20px 45px #1677e833;
+    border-color: #8bc5ff;
+}
+
+.service-image {
+    overflow: hidden;
+}
+
+.service-image {
+    transition: background .4s;
+}
+
+.service-card:hover .service-image {
+    background-size: 200% 200%;
+}
+
+.service-image > * {
+    transition: transform .4s;
+}
+
+.service-card:hover .service-image {
+    background-position: 100% 100%;
+}
+
+/* افکت آیکون ها */
+.benefit-icon,
+.feature-icon,
+.option-icon {
+    transition: transform .4s, filter .4s;
+}
+
+.benefit:hover .benefit-icon,
+.feature-card:hover .feature-icon {
+    transform: rotate(-12deg) scale(1.2);
+    filter: drop-shadow(0 5px 8px #1677e855);
+}
+
+.option:hover .option-icon {
+    transform: scale(1.2) rotate(8deg);
+}
+
+/* دکمه‌ها */
+.btn,
+.order-btn,
+.main-btn,
+.next-btn,
+.back-btn,
+.contact-actions a {
+    position: relative;
+    overflow: hidden;
+    transition: .3s cubic-bezier(.2,.8,.2,1);
+}
+
+.btn:hover,
+.order-btn:hover,
+.main-btn:hover,
+.next-btn:hover,
+.contact-actions a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px #1677e844;
+}
+
+.btn:active,
+.order-btn:active,
+.main-btn:active {
+    transform: scale(.96);
+}
+
+/* افکت نور متحرک روی دکمه */
+.btn-primary::after,
+.main-btn::after,
+.next-btn::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 55%;
+    height: 200%;
+    transform: rotate(25deg);
+    background: linear-gradient(90deg, transparent, #ffffff55, transparent);
+    transition: left .65s;
+    pointer-events: none;
+}
+
+.btn-primary:hover::after,
+.main-btn:hover::after,
+.next-btn:hover::after {
+    left: 150%;
+}
+
+/* موج کلیک */
+.ripple-effect {
+    position: absolute;
+    border-radius: 50%;
+    background: #ffffff70;
+    transform: scale(0);
+    animation: rippleAnimation .65s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes rippleAnimation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ظاهر شدن بخش‌ها هنگام اسکرول */
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity .8s ease, transform .8s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-55px);
+    transition: .9s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal-left.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(55px);
+    transition: .9s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal-right.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ورود پلکانی کارت‌ها */
+.stagger-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.stagger-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* بخش مزایا */
+.benefit {
+    transition: .3s;
+}
+
+.benefit:hover {
+    transform: translateY(-5px);
+}
+
+/* تصاویر مراحل */
+.how-image img {
+    animation: imageFloat 4s ease-in-out infinite;
+}
+
+.how-card:nth-child(2) .how-image img {
+    animation-delay: .5s;
+}
+
+.how-card:nth-child(3) .how-image img {
+    animation-delay: 1s;
+}
+
+@keyframes imageFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+/* شماره مراحل */
+.how-number {
+    transition: .35s;
+}
+
+.how-card:hover .how-number {
+    transform: rotate(360deg) scale(1.15);
+    box-shadow: 0 0 20px #1677e855;
+}
+
+/* فرم سفارش */
+.wizard {
+    transition: box-shadow .4s;
+}
+
+.wizard:hover {
+    box-shadow: 0 20px 65px #1677e81a;
+}
+
+.wizard-step.active {
+    animation: wizardEnter .5s cubic-bezier(.16,1,.3,1);
+}
+
+@keyframes wizardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* نوار پیشرفت */
+#progressBar {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+#progressBar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, #ffffff80, transparent);
+    animation: progressShine 2s infinite;
+}
+
+@keyframes progressShine {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+
+/* گزینه‌های فرم */
+.option {
+    transition: .3s cubic-bezier(.2,.8,.2,1);
+}
+
+.option:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #1677e81a;
+}
+
+.option:has(input:checked) {
+    animation: optionSelect .3s ease;
+}
+
+@keyframes optionSelect {
+    50% { transform: scale(1.025); }
+}
+
+/* فیلدهای فرم */
+.wizard-input,
+.wizard-textarea,
+.field input,
+.field textarea {
+    transition: border-color .3s, box-shadow .3s, background .3s;
+}
+
+.wizard-input:focus,
+.wizard-textarea:focus,
+.field input:focus,
+.field textarea:focus {
+    box-shadow: 0 0 0 4px #1677e81a;
+}
+
+/* سوالات متداول */
+.faq-item {
+    transition: transform .3s, box-shadow .3s;
+}
+
+.faq-item:hover {
+    transform: translateX(-4px);
+    box-shadow: 0 8px 22px #1677e81a;
+}
+
+.faq-question span {
+    display: inline-block;
+    transition: transform .35s;
+}
+
+.faq-item.open .faq-question span {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    animation: faqOpen .35s ease;
+}
+
+@keyframes faqOpen {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* بخش تماس */
+.contact-box {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.contact-box::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 1px solid #ffffff25;
+    border-radius: 50%;
+    top: -120px;
+    right: -70px;
+    z-index: -1;
+    animation: contactCircle 8s linear infinite;
+}
+
+.contact-box::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid #ffffff25;
+    border-radius: 50%;
+    bottom: -100px;
+    left: -50px;
+    z-index: -1;
+    animation: contactCircle 10s linear infinite reverse;
+}
+
+@keyframes contactCircle {
+    to { transform: rotate(360deg) scale(1.3); }
+}
+
+.phone-number {
+    transition: .3s;
+}
+
+.phone-number:hover {
+    color: #9bd5ff;
+    text-shadow: 0 0 20px #ffffff90;
+    transform: scale(1.08);
+}
+
+/* فوتر */
+footer .logo {
+    transition: .3s;
+}
+
+footer .logo:hover {
+    transform: translateY(-4px);
+}
+
+/* ذرات نور در هیرو */
+.stark-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #a5d9ff;
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 12px #72bdff;
+    animation: particleMove linear infinite;
+    z-index: 0;
+}
+
+@keyframes particleMove {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(.5);
+    }
+    20% { opacity: .8; }
+    80% { opacity: .7; }
+    100% {
+        opacity: 0;
+        transform: translateY(-180px) scale(1.5);
+    }
+}
+
+/* نشانگر نور موس */
+#stark-cursor-glow {
+    position: fixed;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    background: radial-gradient(circle, #1677e812, transparent 70%);
+    transform: translate(-50%, -50%);
+}
+
+/* موبایل */
+@media(max-width: 850px) {
+    #stark-cursor-glow {
+        display: none;
+    }
+}
+
+@media(max-width: 600px) {
+    .hero::before,
+    .hero::after {
+        filter: blur(45px);
+    }
+
+    .reveal,
+    .reveal-left,
+    .reveal-right {
+        transform: translateY(25px);
+    }
+
+    .reveal.is-visible,
+    .reveal-left.is-visible,
+    .reveal-right.is-visible {
+        transform: translateY(0);
+    }
+
+    .stark-particle {
+        opacity: .5;
+    }
+}
+
+/* احترام به تنظیمات کاهش حرکت */
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .stagger-item {
+        opacity: 1;
+        transform: none;
+    }
+}
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.stark-particle {
+    z-index: 0;
+}
+
+.hero-visual {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== STARK LIVING TYPOGRAPHY ===== */
+
+.hero h1,
+.section-heading h2,
+.order-heading h2,
+.contact-box h2 {
+    text-shadow: 0 0 25px #39a9ff20;
+}
+
+/* درخشش متحرک تیتر اصلی */
+.hero h1 span {
+    display: inline-block;
+    background: linear-gradient(
+        90deg,
+        #72bdff,
+        #ffffff,
+        #39a9ff,
+        #72bdff
+    );
+    background-size: 300% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: livingGlow 4s linear infinite;
+}
+
+@keyframes livingGlow {
+    to { background-position: 300% center; }
+}
+
+/* حرکت شناور تیتر */
+.hero h1 {
+    animation: livingTitle 5s ease-in-out infinite;
+}
+
+@keyframes livingTitle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* نور متحرک روی تمام تیترها */
+.section-heading h2,
+.order-heading h2,
+.contact-box h2 {
+    transition: .4s;
+    position: relative;
+}
+
+.section-heading h2:hover,
+.order-heading h2:hover,
+.contact-box h2:hover {
+    color: #72bdff;
+    text-shadow:
+        0 0 8px #39a9ff,
+        0 0 22px #1677e8,
+        0 0 40px #1677e855;
+    transform: scale(1.025);
+}
+
+/* نوشته‌های متحرک */
+.living-text {
+    display: inline-block;
+    transition: transform .25s, color .25s, text-shadow .25s;
+    cursor: default;
+    will-change: transform;
+}
+
+.living-text:hover {
+    color: #72bdff;
+    transform: translateY(-5px) scale(1.08);
+    text-shadow: 0 0 15px #39a9ff;
+}
+
+/* افکت موجی حروف */
+.wave-text span {
+    display: inline-block;
+    animation: letterWave 2.5s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.06s);
+}
+
+@keyframes letterWave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+/* زیرعنوان دیجیتالی */
+.hero-description {
+    transition: .4s;
+}
+
+.hero-description:hover {
+    color: white;
+    text-shadow: 0 0 12px #72bdff88;
+}
+
+/* برچسب تکنولوژی */
+.hero-badge {
+    animation: badgePulse 3s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% {
+        box-shadow: 0 0 0 #39a9ff00;
+    }
+    50% {
+        box-shadow: 0 0 20px #39a9ff66;
+    }
+}
+
+/* تایپ شدن متن */
+.typing-text {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-left: 2px solid #72bdff;
+    width: 0;
+    animation:
+        typing 3s steps(30, end) forwards,
+        typingCursor .8s step-end infinite;
+}
+
+@keyframes typing {
+    to { width: 100%; }
+}
+
+@keyframes typingCursor {
+    50% { border-color: transparent; }
+}
+
+/* لوگوی زنده */
+.logo {
+    transition: .3s;
+}
+
+.logo:hover {
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #1677e866;
+}
+
+/* کاهش حرکت برای دسترسی‌پذیری */
+@media(prefers-reduced-motion: reduce) {
+    .living-text,
+    .wave-text span,
+    .hero h1,
+    .hero h1 span,
+    .hero-badge {
+        animation: none !important;
+    }
+}
+/* ===== STARK WEB LOGO FIX ===== */
+
+.logo,
+.visual-logo {
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    font-family: Arial, sans-serif;
+    font-weight: 800;
+}
+
+.logo {
+    color: #142c4c !important;
+}
+
+.logo span,
+.visual-logo span {
+    color: #1677e8 !important;
+    direction: ltr !important;
+}
+
+.visual-logo {
+    color: #17375c !important;
+}
+
+/* جلوگیری از برعکس شدن متن انگلیسی */
+.hero h1 span {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+.visual-logo b {
+    color: #17375c;
+}
+
+.visual-logo span {
+    color: #1677e8;
+}
+.hero-stat span {
+    display: block;
+    margin-top: 6px;
+}
 </style>
 </head>
 
@@ -886,7 +1726,10 @@ color:#10213b !important;
 <div class="hero-visual">
 <div class="visual-card">
 <div class="visual-top">
-<div class="visual-logo">STARK <span>WEB</span></div>
+<div class="visual-logo" dir="ltr">
+    <b>STARK</b>
+    <span>WEB</span>
+</div>
 <div class="visual-dot"></div>
 </div>
 <div class="visual-title">وب‌سایت جدید شما!</div>
@@ -1203,7 +2046,7 @@ color:#10213b !important;
 <div class="container">
 <div class="section-heading">
 <span class="small-title">WHY STARK WEB</span>
-<h2>چرا STARK WEB؟</h2>
+<h2>چرا WEB STARK ؟</h2>
 <p>تجربه‌ای متفاوت در طراحی وب‌سایت</p>
 </div>
 
@@ -1271,7 +2114,9 @@ color:#10213b !important;
 <div class="container">
 <div class="footer-content">
 <div>
-<div class="logo">STARK <span>WEB</span></div>
+<div class="logo" dir="ltr">
+    STARK <span>WEB</span>
+</div>
 <p>طراحی آینده دیجیتال شما</p>
 </div>
 <div>
@@ -1319,6 +2164,226 @@ const progress=document.getElementById('progressBar');
 const labels=document.querySelectorAll('.step-labels span');
 const backBtn=document.getElementById('backBtn');
 const nextBtn=document.getElementById('nextBtn');
+
+/* =========================================
+   STARK WEB - ANIMATION ENGINE
+========================================= */
+
+/* 1. نوار پیشرفت اسکرول */
+const starkProgress = document.createElement('div');
+starkProgress.id = 'stark-scroll-progress';
+document.body.appendChild(starkProgress);
+
+function updateStarkProgress() {
+    const scrollTop = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const percentage = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
+
+    starkProgress.style.width = percentage + '%';
+}
+
+window.addEventListener('scroll', updateStarkProgress, { passive: true });
+updateStarkProgress();
+
+
+/* 2. ظاهر شدن المان‌ها هنگام اسکرول */
+const revealElements = document.querySelectorAll(
+    '.section-heading, .benefit, .service-card, ' +
+    '.how-card, .feature-card, .contact-box, ' +
+    '.wizard, .faq-item'
+);
+
+revealElements.forEach((element, index) => {
+    element.classList.add('reveal');
+
+    if (element.classList.contains('service-card') ||
+        element.classList.contains('how-card') ||
+        element.classList.contains('feature-card')) {
+        element.classList.add('stagger-item');
+    }
+});
+
+const starkObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -35px 0px'
+});
+
+revealElements.forEach(element => starkObserver.observe(element));
+
+
+/* 3. افکت سه‌بعدی کارت‌ها با موس */
+const tiltCards = document.querySelectorAll(
+    '.service-card, .how-card, .feature-card'
+);
+
+tiltCards.forEach(card => {
+    card.addEventListener('mousemove', event => {
+        if (window.innerWidth <= 850) return;
+
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateY = ((x - centerX) / centerX) * 5;
+        const rotateX = ((centerY - y) / centerY) * 5;
+
+        card.style.transform =
+            `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+    });
+});
+
+
+/* 4. افکت موج هنگام کلیک */
+document.addEventListener('click', event => {
+    const button = event.target.closest(
+        '.btn, .order-btn, .main-btn, .next-btn, .back-btn'
+    );
+
+    if (!button) return;
+
+    const rect = button.getBoundingClientRect();
+    const ripple = document.createElement('span');
+
+    const size = Math.max(rect.width, rect.height);
+
+    ripple.className = 'ripple-effect';
+    ripple.style.width = size + 'px';
+    ripple.style.height = size + 'px';
+    ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
+    ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
+
+    button.appendChild(ripple);
+
+    setTimeout(() => ripple.remove(), 700);
+});
+
+
+/* 5. نور دنبال کننده موس */
+const cursorGlow = document.createElement('div');
+cursorGlow.id = 'stark-cursor-glow';
+document.body.appendChild(cursorGlow);
+
+window.addEventListener('mousemove', event => {
+    if (window.innerWidth <= 850) return;
+
+    cursorGlow.style.left = event.clientX + 'px';
+    cursorGlow.style.top = event.clientY + 'px';
+}, { passive: true });
+
+
+/* 6. ذرات شناور نورانی */
+const heroSection = document.querySelector('.hero');
+
+if (heroSection && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (let i = 0; i < 22; i++) {
+        const particle = document.createElement('span');
+
+        particle.className = 'stark-particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = (35 + Math.random() * 65) + '%';
+        particle.style.animationDuration = (5 + Math.random() * 8) + 's';
+        particle.style.animationDelay = (Math.random() * 7) + 's';
+
+        heroSection.appendChild(particle);
+    }
+}
+
+
+/* 7. انیمیشن نرم ورود فرم سفارش */
+const originalChangeStep = changeStep;
+
+changeStep = function(direction) {
+    const activeStep = steps[currentStep];
+
+    if (direction === 1 && !validateStep()) return;
+
+    if (currentStep === steps.length - 1 && direction === 1) {
+        generateInvoice();
+        return;
+    }
+
+    activeStep.style.opacity = '0';
+    activeStep.style.transform =
+        `translateX(${direction > 0 ? '-20px' : '20px'})`;
+
+    setTimeout(() => {
+        currentStep = Math.max(
+            0,
+            Math.min(currentStep + direction, steps.length - 1)
+        );
+
+        updateWizard();
+
+        const newStep = steps[currentStep];
+        newStep.style.opacity = '';
+        newStep.style.transform = '';
+    }, 140);
+};
+
+
+/* 8. افکت نرم باز شدن فاکتور */
+const originalGenerateInvoice = generateInvoice;
+
+generateInvoice = function() {
+    originalGenerateInvoice();
+
+    const invoice = document.getElementById('invoice');
+
+    if (invoice && invoice.closest('.invoice-section').style.display !== 'none') {
+        invoice.animate([
+            {
+                opacity: 0,
+                transform: 'translateY(35px) scale(.97)'
+            },
+            {
+                opacity: 1,
+                transform: 'translateY(0) scale(1)'
+            }
+        ], {
+            duration: 750,
+            easing: 'cubic-bezier(.16,1,.3,1)'
+        });
+    }
+};
+
+
+/* 9. حرکت نرم آیکون‌های بخش مزایا */
+document.querySelectorAll('.benefit-icon').forEach((icon, index) => {
+    icon.style.animation = `imageFloat ${3 + index * .5}s ease-in-out infinite`;
+});
+
+
+/* 10. حرکت آرام به بخش سفارش */
+document.querySelectorAll('a[href="#order"]').forEach(link => {
+    link.addEventListener('click', () => {
+        document.getElementById('order').scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    });
+});
+
+console.log(
+    '%c STARK WEB ',
+    'background:#1677e8;color:white;font-size:20px;font-weight:bold;padding:10px;border-radius:8px;'
+);
+
+console.log('STARK ANIMATION ENGINE INITIALIZED...');
 
 function updateWizard(){
 steps.forEach((step,index)=>step.classList.toggle('active',index===currentStep));
@@ -1522,6 +2587,55 @@ window.location.href='tel:'+PHONE;
 }
 
 updateWizard();
+
+/* ===== STARK LIVING TEXT ENGINE ===== */
+
+const livingTargets = document.querySelectorAll(
+    '.hero h1, .section-heading h2, .order-heading h2, .contact-box h2'
+);
+
+livingTargets.forEach(element => {
+    const originalHTML = element.innerHTML;
+
+    // فقط تیترهایی که متن ساده دارند
+    if (element.querySelector('br')) return;
+
+    const words = element.textContent.trim().split(/\s+/);
+
+    element.innerHTML = words.map(word => {
+        return `<span class="living-word">${word}</span>`;
+    }).join(' ');
+
+    element.querySelectorAll('.living-word').forEach((word, index) => {
+        word.style.display = 'inline-block';
+        word.style.animation = `letterWave 2.5s ease-in-out ${index * 0.12}s infinite`;
+    });
+});
+
+// واکنش کلمات به موس
+document.querySelectorAll(
+    '.hero h1, .section-heading h2, .order-heading h2, .contact-box h2'
+).forEach(element => {
+    element.addEventListener('mousemove', event => {
+        if (window.innerWidth <= 600) return;
+
+        const word = event.target.closest('.living-word');
+        if (!word) return;
+
+        word.style.color = '#72bdff';
+        word.style.textShadow = '0 0 15px #39a9ff';
+    });
+
+    element.addEventListener('mouseleave', () => {
+        element.querySelectorAll('.living-word').forEach(word => {
+            word.style.color = '';
+            word.style.textShadow = '';
+        });
+    });
+});
+
+console.log('STARK LIVING TEXT ACTIVATED');
+
 </script>
 
 </body>
